@@ -33,6 +33,7 @@ services:
       MS_REPORT_URL: http://report:8084
       MS_RABBITADMIN_URL: http://rabbitadmin:8086
       MS_KAFKAADMIN_URL: http://kafkaadmin:8087
+      MS_NOTIFY_URL: http://notify:8088
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:4200}
     depends_on: [requests, catalog, audit, report]
 
@@ -70,6 +71,7 @@ services:
     image: ghcr.io/phamnukz/ms-barriodigital-notify:latest
     restart: always
     environment:
+      <<: *aad
       # 192m y no 384m: con el octavo servicio en esta t3.medium conviene no
       # prometer heap que no se usa. Medido en ec2-apps, notify ocupa ~117 MB
       # reales, asi que 192 le sobra. Es seguro, no urgencia: al medirlo habia
